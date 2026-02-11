@@ -1,0 +1,140 @@
+@font-face {
+    font-family: "Lavish";
+    src: url('font/LavishlyYours-Regular.woff2') format(woff2),
+        url('font/LavishlyYours-Regular.woff') format(woff);
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Baskervville";
+    src: url('font/Baskervville-Regular.woff2') format(woff2),
+        url('font/Baskervville-Regular.woff') format(woff);
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Baskervville';
+    src: url('font/Baskervville-Medium.woff2') format('woff2'),
+        url('font/Baskervville-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --grey: #e1e8f0;
+    --white: #fff;
+    --brown: brown;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-content: space-between;
+    height: 100vh;
+    font-family: 'Baskervville','Times New Roman', Times, serif;
+}
+
+body main {
+    flex: 1;
+    background-color: var(--grey);
+    padding: 3em;
+}
+
+body header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+header svg {
+    width: 3.6em;
+    height: 3.6em;
+    fill: var(--white);
+}
+
+header > h1 {
+    font-size: 4em;
+    font-family: 'Lavish', Arial, Helvetica, sans-serif;
+}
+
+body header,
+body footer {
+    text-align: center;
+    background-color: var(--brown);
+    color: var(--white);
+    align-self: stretch;
+    padding: 1em 0;
+}
+
+main nav {
+    background-color: var(--white);
+    margin-bottom: 1em;
+}
+
+nav .nav-buttons {
+    display: flex;
+    font-size: 1.2em;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6em 1em;
+}
+
+.nav-buttons .view-name {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.view-name > h2 {
+    font-size: 1.2em;
+    font-weight: 500;
+}
+
+.view-name svg {
+    width: 1.4em;
+    height: 1.4em;
+}
+
+.nav-buttons button {
+    background-color: var(--brown);
+    color: var(--white);
+    display: flex;
+    font-family: 'Baskervville', 'Times New Roman', Times, serif;
+    font-size: 1em;
+    font-weight: 500;
+    padding: 0.2em 1em;
+    border-radius: 0.2em;
+    border: none;
+}
+
+main .library {
+    display: grid;
+    gap: 1em;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.book-card {
+    background-color: var(--white);
+    padding: 1em 2em;
+}
+
+.book-card > h3 {
+    color: var(--brown);
+    font-size: 1.25em;
+}
+
+.book-card p > span {
+    color: rgba(0, 0, 0, 0.8);
+}
