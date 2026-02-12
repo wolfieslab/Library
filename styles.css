@@ -1,7 +1,7 @@
 @font-face {
     font-family: "Lavish";
-    src: url('font/LavishlyYours-Regular.woff2') format(woff2),
-        url('font/LavishlyYours-Regular.woff') format(woff);
+    src: url('font/LavishlyYours-Regular.woff2') format('woff2'),
+        url('font/LavishlyYours-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -9,8 +9,8 @@
 
 @font-face {
     font-family: "Baskervville";
-    src: url('font/Baskervville-Regular.woff2') format(woff2),
-        url('font/Baskervville-Regular.woff') format(woff);
+    src: url('font/Baskervville-Regular.woff2') format('woff2'),
+        url('font/Baskervville-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
     font-display: swap;
@@ -122,7 +122,7 @@ nav .nav-buttons {
 main .library {
     display: grid;
     gap: 1em;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
 }
 
 .book-card {
