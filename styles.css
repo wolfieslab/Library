@@ -32,22 +32,22 @@
 }
 
 :root {
-    --grey: #e1e8f0;
-    --white: #fff;
-    --brown: brown;
+    --primary: #a52a2a;
+    --cream: #f3e9dc;
+    --paper: #faf6f0;
+    --white: #ffffff;
 }
 
 .container {
     display: flex;
     flex-direction: column;
-    /* align-content: space-between; */
     height: 100vh;
     font-family: 'Baskervville','Times New Roman', Times, serif;
 }
 
 .container main {
     flex: 1;
-    background-color: var(--grey);
+    background-color: var(--cream);
     padding: 3em;
 }
 
@@ -72,7 +72,7 @@ header > h1 {
 .container header,
 .container footer {
     text-align: center;
-    background-color: var(--brown);
+    background-color: var(--primary);
     color: var(--white);
     align-self: stretch;
     padding: 1em 0;
@@ -100,15 +100,17 @@ nav .nav-buttons {
 .view-name > h2 {
     font-size: 1.2em;
     font-weight: 500;
+    color: var(--primary);
 }
 
 .view-name svg {
     width: 1.4em;
     height: 1.4em;
+    fill: var(--primary);
 }
 
 .nav-buttons button {
-    background-color: var(--brown);
+    background-color: var(--primary);
     color: var(--white);
     display: flex;
     font-family: 'Baskervville', 'Times New Roman', Times, serif;
@@ -131,17 +133,22 @@ main .library {
 }
 
 .book-card > h3 {
-    color: var(--brown);
+    color: var(--primary);
     font-size: 1.25em;
+    opacity: 0.9;
+    font-weight: 600;
 }
 
 .book-card p > span {
-    color: rgba(0, 0, 0, 0.8);
+    color: var(--primary);
+    font-weight: 500;
+    opacity: 0.9;
 }
 
 dialog#book-dialog {
     margin: auto;
-    border: 2px solid var(--brown);
+    background-color: var(--paper);
+    border: 2px solid var(--primary);
     border-radius: 0.4em 2em;
     font-size: larger;
 }
@@ -159,7 +166,7 @@ form > div.inputs {
 }
 
 form div > h2 {
-    color: var(--brown);
+    color: var(--primary);
     font-weight: 600;
 }
 
@@ -170,7 +177,7 @@ form div > button {
     font-size: 0.8em;
     padding: 0.6em 1.4em;
     border-radius: 0.4em;
-    background-color: var(--brown);
+    background-color: var(--primary);
     color: var(--white);
     border: none;
 }
@@ -182,12 +189,11 @@ label > select {
     padding: 0.2em 0.4em;
     width: 100%;
     border-radius: 0.4em;
-    background-color: var(--grey);
+    background-color: var(--cream);
     border: none;
 }
 
 label > input:focus,
 label > select:focus {
-    border: 2px solid white;
-    outline: 1px solid brown;
+    outline: 2px solid var(--primary);
 }
