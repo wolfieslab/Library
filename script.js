@@ -1,4 +1,9 @@
 const myLibrary = [];
+const newBookBtn = document.querySelector("button.new");
+const cancelBtn = document.querySelector("button[value=cancel]");
+const confirmBtn = document.getElementById("confirmBtn");
+const bookForm = document.querySelector("#book-dialog > form");
+const modal = document.querySelector("dialog#book-dialog");
 
 function Book(title, author, pages, status) {
    this.title = title;
@@ -60,8 +65,32 @@ function renderLibrary() {
    });
 }
 
+newBookBtn.addEventListener("click", () => {
+   modal.showModal();
+});
+
 document.addEventListener('DOMContentLoaded', () => {
    addBookToLibrary("The Hobbit", "J.R.R Tolkien", 295, "not read yet");
    addBookToLibrary("1984", "George Orwell", 328, "not read yet");
    addBookToLibrary("Dune", "Frank Herbert", 412, "not read yet");
 });
+
+confirmBtn.addEventListener("click", (event) => {
+   event.preventDefault();
+
+   const bookTitle = document.querySelector("input#book-title").value;
+   const bookAuthor = document.querySelector("input#book-author").value;
+   const bookPages = document.querySelector("input#book-author").value;
+   const bookStatus = document.querySelector("select#book-status").value;
+
+   addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
+
+   modal.close();
+   bookForm.reset();
+});
+
+cancelBtn.addEventListener("click", () => {
+   bookForm.reset();
+   modal.close();
+});
+

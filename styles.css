@@ -37,21 +37,21 @@
     --brown: brown;
 }
 
-body {
+.container {
     display: flex;
     flex-direction: column;
-    align-content: space-between;
+    /* align-content: space-between; */
     height: 100vh;
     font-family: 'Baskervville','Times New Roman', Times, serif;
 }
 
-body main {
+.container main {
     flex: 1;
     background-color: var(--grey);
     padding: 3em;
 }
 
-body header {
+.container header {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -69,8 +69,8 @@ header > h1 {
     font-family: 'Lavish', Arial, Helvetica, sans-serif;
 }
 
-body header,
-body footer {
+.container header,
+.container footer {
     text-align: center;
     background-color: var(--brown);
     color: var(--white);
@@ -137,4 +137,57 @@ main .library {
 
 .book-card p > span {
     color: rgba(0, 0, 0, 0.8);
+}
+
+dialog#book-dialog {
+    margin: auto;
+    border: 2px solid var(--brown);
+    border-radius: 0.4em 2em;
+    font-size: larger;
+}
+
+dialog > form {
+    margin: 2em 6em;
+    display: grid;
+    gap: 1.4em;
+}
+
+form > div.inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8em 2em;
+}
+
+form div > h2 {
+    color: var(--brown);
+    font-weight: 600;
+}
+
+form div > button {
+    font-family: 'Baskervville', 'Times New Roman', Times, serif;
+    font-weight: 600;
+    margin-right: 1em;
+    font-size: 0.8em;
+    padding: 0.6em 1.4em;
+    border-radius: 0.4em;
+    background-color: var(--brown);
+    color: var(--white);
+    border: none;
+}
+
+label > input,
+label > select {
+    font-size: 1em;
+    font-family: 'Baskervville', 'Times New Roman', Times, serif;
+    padding: 0.2em 0.4em;
+    width: 100%;
+    border-radius: 0.4em;
+    background-color: var(--grey);
+    border: none;
+}
+
+label > input:focus,
+label > select:focus {
+    border: 2px solid white;
+    outline: 1px solid brown;
 }
