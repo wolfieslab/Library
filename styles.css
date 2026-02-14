@@ -119,6 +119,7 @@ nav .nav-buttons {
     padding: 0.2em 1em;
     border-radius: 0.2em;
     border: none;
+    cursor: pointer;
 }
 
 main .library {
@@ -130,6 +131,7 @@ main .library {
 .book-card {
     background-color: var(--white);
     padding: 1em 2em;
+    position: relative;
 }
 
 .book-card > h3 {
@@ -143,6 +145,22 @@ main .library {
     color: var(--primary);
     font-weight: 500;
     opacity: 0.9;
+}
+
+.book-card .deleteBtn {
+    background-color: var(--white);
+    position: absolute;
+    width: 2em;
+    height: 2em;
+    top: 1em;
+    right: 1em;
+    border: none;
+    cursor: pointer;
+}
+
+.deleteBtn > svg {
+    
+    fill: var(--primary);
 }
 
 dialog#book-dialog {
@@ -180,6 +198,7 @@ form div > button {
     background-color: var(--primary);
     color: var(--white);
     border: none;
+    cursor: pointer;
 }
 
 label > input,
