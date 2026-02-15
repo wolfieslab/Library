@@ -16,6 +16,10 @@ function Book(title, author, pages, status) {
    this.id = crypto.randomUUID();
 }
 
+Book.prototype.toggleStatus = function () {
+   this.status = this.status === "Read" ? "Not read yet" : "Read";
+}
+
 function addBookToLibrary(title, author, pages, status) {
    const newBook = new Book(title, author, pages, status);
 
@@ -26,7 +30,7 @@ function addBookToLibrary(title, author, pages, status) {
 
 function createTag(tagName, className, content) {
    const element = document.createElement(tagName);
-   if(className){
+   if (className) {
       element.classList.add(className);
    }
    element.textContent = content;
@@ -47,7 +51,7 @@ function createBookCard(book) {
    bookPages.appendChild(createTag("span", "", `${book.pages} pages`));
 
    const bookStatus = createTag("p", "status", "Status: ");
-   bookStatus.appendChild(createTag("span", "", book.status));
+   bookStatus.appendChild(createTag("button", "statusBtn", book.status));
 
    const deleteButton = createTag("button", "deleteBtn");
    const deleteSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><title>delete</title><path d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg>`;
@@ -59,13 +63,17 @@ function createBookCard(book) {
    deleteButton.innerHTML += deleteSvg;
    bookCard.appendChild(deleteButton);
 
+   if (book.status === "Read") {
+      bookCard.classList.add("read");
+   }
+
    return bookCard;
 }
 
 function deleteBook(id) {
    const index = myLibrary.findIndex(book => book.id === id);
 
-   if(index !== -1) {
+   if (index !== -1) {
       myLibrary.splice(index, 1);
       renderLibrary();
    }
@@ -87,9 +95,16 @@ newBookBtn.addEventListener("click", () => {
 });
 
 document.addEventListener('DOMContentLoaded', () => {
-   addBookToLibrary("The Hobbit", "J.R.R Tolkien", 295, "not read yet");
-   addBookToLibrary("1984", "George Orwell", 328, "not read yet");
-   addBookToLibrary("Dune", "Frank Herbert", 412, "not read yet");
+   addBookToLibrary("The Hobbit", "J.R.R Tolkien", 295, "Not read yet");
+   addBookToLibrary("1984", "George Orwell", 328, "Not read yet");
+   addBookToLibrary("Dune", "Frank Herbert", 412, "Not read yet");
+   addBookToLibrary("The Alchemist", "Paulo Coelho", 208, "Read");
+   addBookToLibrary("The Fellowship of the ring", "J.R.R Tolkien", 458, "Not read yet");
+   addBookToLibrary("To Kill a Mockingbird", "Harper Lee", "", "Not read yet");
+   addBookToLibrary("Gone Girl", "Gillian Flynn", "", "Not read yet");
+   addBookToLibrary("Killing Floor", "Lee Child", " ", "Not read yet");
+   addBookToLibrary("The girl with the Dragon Tattoo", "Stieg Larsson", "", "Not read yet");
+   addBookToLibrary("Murder on the Orient Express", "Agatha Cristie", "", "Not read yet");
 });
 
 confirmBtn.addEventListener("click", (event) => {
@@ -112,10 +127,22 @@ cancelBtn.addEventListener("click", () => {
 });
 
 library.addEventListener("click", (e) => {
-   if(e.target.closest(".deleteBtn")) {
-      const card = e.target.closest(".book-card");
-      const id = card.dataset.bookId;
+   const card = e.target.closest(".book-card");
+   if (!card) return;
+
+   const id = card.dataset.bookId;
+   const book = myLibrary.find(book => book.id === id);
+
+
+   if (e.target.closest(".deleteBtn")) {
       deleteBook(id);
+   }
+
+   const statusBtn = e.target.closest(".statusBtn");
+   if (statusBtn && book) {
+      book.toggleStatus();
+      statusBtn.textContent = book.status;
+      card.classList.toggle("read");
    }
 });
 
