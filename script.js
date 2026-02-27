@@ -1,32 +1,60 @@
-const myLibrary = [];
-
-const library = document.querySelector("div.library");
+const libraryContainer = document.querySelector("div.library");
 const newBookBtn = document.querySelector("button.new");
 const cancelBtn = document.querySelector("button[value=cancel]");
 const confirmBtn = document.getElementById("confirmBtn");
 const bookForm = document.querySelector("#book-dialog > form");
 const modal = document.querySelector("dialog#book-dialog");
 
-function Book(title, author, pages, status) {
-   this.title = title;
-   this.author = author;
-   this.pages = pages;
-   this.status = status;
+class Book {
+   constructor(title, author, pages, status) {
+      this.title = title;
+      this.author = author;
+      this.pages = pages;
+      this.status = status;
 
-   this.id = crypto.randomUUID();
+      this.id = crypto.randomUUID();
+   }
+
+   toggleStatus() {
+      this.status = this.status === "Read" ? "Not read yet" : "Read";
+   }
+
 }
 
-Book.prototype.toggleStatus = function () {
-   this.status = this.status === "Read" ? "Not read yet" : "Read";
+class Library {
+   constructor(container) {
+      this.container = container;
+      this.books = [];
+   }
+
+   addBook(title, author, pages, status) {
+      const newBook = new Book(title, author, pages, status);
+      this.books.push(newBook);
+      this.render();
+   }
+
+   deleteBook(id) {
+      const index = this.books.findIndex(book => book.id === id);
+      if (index !== -1) {
+         this.books.splice(index, 1);
+         this.render();
+      }
+   }
+
+   findBook(id) {
+      return this.books.find(book => book.id === id);
+   }
+
+   render() {
+      this.container.textContent = "";
+      this.books.forEach(book => {
+         const bookCard = createBookCard(book);
+         this.container.appendChild(bookCard);
+      });
+   }
 }
 
-function addBookToLibrary(title, author, pages, status) {
-   const newBook = new Book(title, author, pages, status);
-
-   myLibrary.push(newBook);
-
-   renderLibrary();
-}
+const myLibrary = new Library(libraryContainer);
 
 function createTag(tagName, className, content) {
    const element = document.createElement(tagName);
@@ -70,42 +98,12 @@ function createBookCard(book) {
    return bookCard;
 }
 
-function deleteBook(id) {
-   const index = myLibrary.findIndex(book => book.id === id);
 
-   if (index !== -1) {
-      myLibrary.splice(index, 1);
-      renderLibrary();
-   }
-}
-
-function renderLibrary() {
-   const library = document.querySelector("div.library");
-
-   library.textContent = "";
-
-   myLibrary.forEach(book => {
-      const bookCard = createBookCard(book);
-      library.appendChild(bookCard);
-   });
-}
 
 newBookBtn.addEventListener("click", () => {
    modal.showModal();
 });
 
-document.addEventListener('DOMContentLoaded', () => {
-   addBookToLibrary("The Hobbit", "J.R.R Tolkien", 295, "Not read yet");
-   addBookToLibrary("1984", "George Orwell", 328, "Not read yet");
-   addBookToLibrary("Dune", "Frank Herbert", 412, "Not read yet");
-   addBookToLibrary("The Alchemist", "Paulo Coelho", 208, "Read");
-   addBookToLibrary("The Fellowship of the ring", "J.R.R Tolkien", 458, "Not read yet");
-   addBookToLibrary("To Kill a Mockingbird", "Harper Lee", "", "Not read yet");
-   addBookToLibrary("Gone Girl", "Gillian Flynn", "", "Not read yet");
-   addBookToLibrary("Killing Floor", "Lee Child", " ", "Not read yet");
-   addBookToLibrary("The girl with the Dragon Tattoo", "Stieg Larsson", "", "Not read yet");
-   addBookToLibrary("Murder on the Orient Express", "Agatha Cristie", "", "Not read yet");
-});
 
 confirmBtn.addEventListener("click", (event) => {
    event.preventDefault();
@@ -115,7 +113,7 @@ confirmBtn.addEventListener("click", (event) => {
    const bookPages = document.querySelector("input#book-pages").value;
    const bookStatus = document.querySelector("select#book-status").value;
 
-   addBookToLibrary(bookTitle, bookAuthor, bookPages, bookStatus);
+   myLibrary.addBook(bookTitle, bookAuthor, bookPages, bookStatus);
 
    modal.close();
    bookForm.reset();
@@ -126,16 +124,16 @@ cancelBtn.addEventListener("click", () => {
    modal.close();
 });
 
-library.addEventListener("click", (e) => {
+libraryContainer.addEventListener("click", (e) => {
    const card = e.target.closest(".book-card");
    if (!card) return;
 
    const id = card.dataset.bookId;
-   const book = myLibrary.find(book => book.id === id);
+   const book = myLibrary.findBook(id);
 
 
    if (e.target.closest(".deleteBtn")) {
-      deleteBook(id);
+      myLibrary.deleteBook(id);
    }
 
    const statusBtn = e.target.closest(".statusBtn");
@@ -144,5 +142,18 @@ library.addEventListener("click", (e) => {
       statusBtn.textContent = book.status;
       card.classList.toggle("read");
    }
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+   myLibrary.addBook("The Hobbit", "J.R.R Tolkien", 295, "Not read yet");
+   myLibrary.addBook("1984", "George Orwell", 328, "Not read yet");
+   myLibrary.addBook("Dune", "Frank Herbert", 412, "Not read yet");
+   myLibrary.addBook("The Alchemist", "Paulo Coelho", 208, "Read");
+   myLibrary.addBook("The Fellowship of the ring", "J.R.R Tolkien", 458, "Not read yet");
+   myLibrary.addBook("To Kill a Mockingbird", "Harper Lee", "", "Not read yet");
+   myLibrary.addBook("Gone Girl", "Gillian Flynn", "", "Not read yet");
+   myLibrary.addBook("Killing Floor", "Lee Child", " ", "Not read yet");
+   myLibrary.addBook("The girl with the Dragon Tattoo", "Stieg Larsson", "", "Not read yet");
+   myLibrary.addBook("Murder on the Orient Express", "Agatha Cristie", "", "Not read yet");
 });
 
