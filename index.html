@@ -33,7 +33,7 @@
     </div>
 
     <dialog id="book-dialog" closedby="any">
-        <form>
+        <form novalidate>
             <div>
                 <h2>Add Book</h2>
                 <p>Fields marked with * are required</p>
@@ -41,11 +41,11 @@
             <div class="inputs">
                 <label for="book-title">
                     Title:
-                    <input type="text" name="title" id="book-title">
+                    <input type="text" name="title" id="book-title" required minlength="2">
                 </label>
                 <label for="book-author">
                     Author:
-                    <input type="text" name="author" id="book-author">
+                    <input type="text" name="author" id="book-author" required minlength="2">
                 </label>
                 <label for="book-pages">
                     Pages:
